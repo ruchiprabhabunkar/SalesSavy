@@ -1,0 +1,83 @@
+/* 
+=========================================================
+   GLOBAL DARK MODE CSS (Beginner Friendly)
+=========================================================
+This file contains the colors for the dark mode theme.
+When the <body> tag gets the attribute data-theme="dark", 
+these colors will replace the default light mode colors.
+*/
+
+[data-theme="dark"] {
+    /* Background colors */
+    --bg-color: #0f172a; /* Deep dark blue for main background */
+    --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    --section-bg: #1e293b; /* Slightly lighter dark blue for sections */
+    
+    /* Card and Input colors */
+    --card-bg: #1e293b; /* Card background color */
+    --input-bg: #0f172a; /* Input fields background */
+    --input-border: #334155; /* Dark border for inputs */
+    --border-color: #475569; /* General border color */
+    
+    /* Text colors */
+    --text-color: #f8fafc; /* White/gray text for readability */
+    --text-muted: #cbd5e1; /* Lighter gray for secondary text */
+    --hero-text-gradient: linear-gradient(to right, #f8fafc, #60a5fa);
+    
+    /* Special effects */
+    --glass-bg: rgba(15, 23, 42, 0.9); /* Dark semi-transparent background */
+    --glass-border: rgba(255, 255, 255, 0.1); 
+    --accent-glow: rgba(56, 135, 185, 0.4); 
+    
+    /* Blob shapes in the background */
+    --blob-1-bg: #1e3a8a; 
+    --blob-2-bg: #1e40af; 
+
+    /* Table colors (for view products page) */
+    --table-header-bg: #334155;
+    --table-border: #475569;
+    --table-row-hover: #0f172a;
+}
+
+/* 
+=========================================================
+   SMOOTH TRANSITIONS
+=========================================================
+This makes the color change look smooth when you click 
+the toggle button, instead of instantly flashing.
+*/
+
+
+body, .card, .auth-container, .product-item, .navbar, footer, .form-control, .btn-secondary, .about-card {
+    transition: background-color 0.3s ease, background 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+
+/* 
+=========================================================
+   THEME TOGGLE BUTTON STYLES
+=========================================================
+Styles for the moon/sun button in the navigation bar.
+*/
+.global-theme-toggle {
+    background: transparent;
+    border: none;
+    color: var(--text-color, #333333); /* Uses current text color */
+    font-size: 1.3rem; /* Makes the icon bigger */
+    cursor: pointer; /* Shows a hand icon when hovering */
+    transition: color 0.3s ease, transform 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* When the user hovers over the button */
+.global-theme-toggle:hover {
+    color: var(--primary-color, #3887b9); /* Change to primary blue */
+    transform: scale(1.1); /* Grow slightly bigger */
+}
+
+
+/* Ensure background blobs change color specifically if they don't use variables */
+[data-theme="dark"] .blob-1 { background: #1e3a8a; }
+[data-theme="dark"] .blob-2 { background: #1e40af; }

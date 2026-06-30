@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Home - Sales Savy</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+	<style>
+	       /* CSS Reset & General Styles */
+	       * {
+	           margin: 0;
+	           padding: 0;
+	           box-sizing: border-box;
+	           font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+	       }
+
+	       :root {
+	           --primary-color: #3887b9;
+	           --primary-hover: #4338ca;
+	           --primary-gradient: linear-gradient(135deg, #3887b9 0%, #4338ca 100%);
+	           --btn-gradient: linear-gradient(to right, #3887b9 0%, #2980b9 100%);
+	           --bg-color: #fdfbfb;
+	           --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #e2e8f0 100%);
+	           --section-bg: #f4f6f8;
+	           --card-bg: #ffffff;
+	           --text-color: #333333;
+	           --text-muted: #64748b;
+	           --glass-bg: rgba(255, 255, 255, 0.9);
+	           --glass-border: rgba(0, 0, 0, 0.05);
+	           --accent-glow: rgba(56, 135, 185, 0.2);
+	           --success-color: #10b981;
+	       }
+
+	       body {
+	           background: var(--bg-gradient);
+	           color: var(--text-color);
+	           line-height: 1.6;
+	           overflow-x: hidden;
+	           min-height: 100vh;
+	           display: flex;
+	           flex-direction: column;
+	       }
+
+	       a {
+	           text-decoration: none;
+	           color: inherit;
+	       }
+
+	       /* Navbar */
+	       .navbar {
+	           display: flex;
+	           justify-content: space-between;
+	           align-items: center;
+	           padding: 1rem 5%;
+	           background: var(--glass-bg);
+	           backdrop-filter: blur(10px);
+	           position: fixed;
+	           width: 100%;
+	           top: 0;
+	           z-index: 1000;
+	           border-bottom: 1px solid var(--glass-border);
+	           box-shadow: 0 4px 6px -1px var(--glass-border);
+	       }
+
+	       .logo {
+	           font-size: 1.8rem;
+	           font-weight: 700;
+	           background: var(--primary-gradient);
+	           -webkit-background-clip: text;
+	           -webkit-text-fill-color: transparent;
+	           display: flex;
+	           align-items: center;
+	           gap: 0.5rem;
+	       }
+
+	       .nav-links {
+	           display: flex;
+	           gap: 1.5rem;
+	           align-items: center;
+	       }
+
+	       .btn-primary {
+	           padding: 0.6rem 1.5rem;
+	           background: var(--btn-gradient);
+	           color: white;
+	           border-radius: 50px;
+	           font-weight: 600;
+	           border: none;
+	           cursor: pointer;
+	           transition: transform 0.3s ease, box-shadow 0.3s ease;
+	           display: flex;
+	           align-items: center;
+	           gap: 0.5rem;
+	       }
+
+	       .btn-primary:hover {
+	           transform: translateY(-2px);
+	           box-shadow: 0 5px 15px var(--accent-glow);
+	       }
+
+	       .btn-outline {
+	           padding: 0.6rem 1.5rem;
+	           border: 1.5px solid var(--primary-color);
+	           border-radius: 50px;
+	           color: var(--primary-color) !important;
+	           transition: all 0.3s ease;
+	           font-weight: 600;
+	           display: flex;
+	           align-items: center;
+	           gap: 0.5rem;
+	           position: relative;
+	           background: transparent;
+	           cursor: pointer;
+	       }
+
+	       .btn-outline:hover {
+	           background: var(--primary-color);
+	           color: #fff !important;
+	           box-shadow: 0 0 15px var(--accent-glow);
+	       }
+
+	       .cart-badge {
+	           background: #e74c3c;
+	           color: white;
+	           font-size: 0.75rem;
+	           padding: 2px 6px;
+	           border-radius: 10px;
+	           position: absolute;
+	           top: -5px;
+	           right: -5px;
+	           font-weight: bold;
+	           border: 2px solid white;
+	       }
+
+	       .btn-logout {
+	           color: var(--text-muted);
+	           font-weight: 600;
+	           transition: color 0.3s ease;
+	           display: flex;
+	           align-items: center;
+	           gap: 0.5rem;
+	       }
+
+	       .btn-logout:hover {
+	           color: #e74c3c;
+	       }
+
+	       /* Welcome Section */
+	       .welcome-section {
+	           margin-top: 80px; /* offset for navbar */
+	           padding: 4rem 5%;
+	           text-align: center;
+	           position: relative;
+	       }
+
+	       @keyframes fadeInUp {
+	           from {
+	               opacity: 0;
+	               transform: translateY(30px);
+	           }
+	           to {
+	               opacity: 1;
+	               transform: translateY(0);
+	           }
+	       }
+
+	       .welcome-section h1 {
+	           font-size: 2.5rem;
+	           font-weight: 800;
+	           background: linear-gradient(to right, #2c3e50, #3498db);
+	           -webkit-background-clip: text;
+	           -webkit-text-fill-color: transparent;
+	           margin-bottom: 1rem;
+	           animation: fadeInUp 0.8s ease backwards;
+	           animation-delay: 0.1s;
+	       }
+
+	       .welcome-section p {
+	           color: var(--text-muted);
+	           font-size: 1.1rem;
+	           max-width: 600px;
+	           margin: 0 auto;
+	           animation: fadeInUp 0.8s ease backwards;
+	           animation-delay: 0.3s;
+	       }
+
+	       .welcome-btn-container {
+	           margin-top: 2rem;
+	           display: flex;
+	           justify-content: center;
+	           animation: fadeInUp 0.8s ease backwards;
+	           animation-delay: 0.5s;
+	       }
+
+	       /* Shopping List Section */
+	       .shopping-section {
+	           padding: 2rem 5% 5rem 5%;
+	           flex-grow: 1;
+	       }
+
+	       .section-header {
+	           display: flex;
+	           justify-content: space-between;
+	           align-items: center;
+	           margin-bottom: 2rem;
+	           border-bottom: 2px solid #e2e8f0;
+	           padding-bottom: 1rem;
+	       }
+
+	       .section-header h2 {
+	           font-size: 1.8rem;
+	           color: var(--text-color);
+	           display: flex;
+	           align-items: center;
+	           gap: 0.75rem;
+	       }
+
+	       /* Shopping List Styles */
+	       .shopping-list {
+	           display: grid;
+	           grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	           gap: 2rem;
+	           max-width: 1200px;
+	           margin: 0 auto;
+	       }
+
+	       .product-item {
+	           display: flex;
+	           flex-direction: column;
+	           background: var(--card-bg);
+	           border-radius: 16px;
+	           box-shadow: 0 8px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.025);
+	           transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease, border-color 0.4s ease;
+	           border: 1px solid var(--glass-border);
+	           overflow: hidden;
+	           position: relative;
+	       }
+
+	       .product-item:hover {
+	           transform: translateY(-12px) scale(1.02);
+	           box-shadow: 0 25px 30px -5px var(--accent-glow), 0 15px 15px -5px rgba(0, 0, 0, 0.1);
+	           border-color: var(--primary-color);
+	       }
+
+	       .product-image {
+	           width: 100%;
+	           height: 220px;
+	           object-fit: cover;
+	           border-bottom: 1px solid var(--glass-border);
+	           transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+	       }
+
+	       .product-item:hover .product-image {
+	           transform: scale(1.06);
+	       }
+
+	       .product-details {
+	           flex-grow: 1;
+	           display: flex;
+	           flex-direction: column;
+	           width: 100%;
+	           padding: 1.5rem 1.5rem 0.5rem 1.5rem;
+	           text-align: left;
+	       }
+
+	       .product-category {
+	           font-size: 0.8rem;
+	           color: var(--primary-color);
+	           font-weight: 600;
+	           text-transform: uppercase;
+	           letter-spacing: 0.5px;
+	           margin-bottom: 0.5rem;
+	           display: inline-block;
+	           background: var(--accent-glow);
+	           padding: 4px 10px;
+	           border-radius: 6px;
+	           align-self: flex-start;
+	       }
+
+	       .product-title {
+	           font-size: 1.25rem;
+	           font-weight: 700;
+	           color: var(--text-color);
+	           margin-bottom: 0.5rem;
+	       }
+
+	       .product-desc {
+	           color: var(--text-muted);
+	           font-size: 0.95rem;
+	           margin-bottom: 0.5rem;
+	           display: -webkit-box;
+	           -webkit-line-clamp: 2;
+	           -webkit-box-orient: vertical;
+	           overflow: hidden;
+	       }
+
+	       .product-price {
+	           font-size: 1.2rem;
+	           font-weight: 700;
+	           color: var(--primary-color);
+	       }
+
+	       .product-actions {
+	           display: flex;
+	           flex-direction: row;
+	           justify-content: space-between;
+	           align-items: center;
+	           width: 100%;
+	           padding: 0 1.5rem 1.5rem 1.5rem;
+	           margin-top: auto;
+	       }
+
+	       .btn-add-cart {
+	           padding: 0.6rem 1.2rem;
+	           background: #f1f5f9;
+	           color: var(--primary-color);
+	           border: 1px solid #cbd5e1;
+	           border-radius: 8px;
+	           font-weight: 600;
+	           cursor: pointer;
+	           transition: all 0.2s ease;
+	           display: flex;
+	           align-items: center;
+	           gap: 0.5rem;
+	           width: auto;
+	       }
+
+	       .btn-add-cart:hover {
+	           background: var(--primary-color);
+	           color: white;
+	           border-color: var(--primary-color);
+	       }
+
+	       .stock-badge {
+	           font-size: 0.8rem;
+	           color: var(--success-color);
+	           background: #d1fae5;
+	           padding: 2px 8px;
+	           border-radius: 12px;
+	           font-weight: 600;
+	       }
+
+	       /* Footer */
+	       footer {
+	           text-align: center;
+	           padding: 2rem;
+	           background: var(--card-bg);
+	           border-top: 1px solid #e2e8f0;
+	           color: var(--text-muted);
+	           margin-top: auto;
+	       }
+
+	       /* Responsive */
+	       @media (max-width: 768px) {
+	           .product-item {
+	               flex-direction: column;
+	               text-align: center;
+	               align-items: center;
+	           }
+	           
+	           .product-actions {
+	               width: 100%;
+	               align-items: center;
+	           }
+
+	           .nav-links {
+	               gap: 1rem;
+	           }
+	           
+	           .btn-logout span {
+	               display: none;
+	           }
+	       }
+	   </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fa-solid fa-chart-line"></i> Sales Savy
+        </div>
+        <div class="nav-links">
+            <a  class="btn-primary" onclick="startShopping()">
+                <i class="fa-solid fa-store"></i> Start Shopping
+            </a>
+            <a onclick="goToCart()" class="btn-outline">
+                <i class="fa-solid fa-cart-shopping"></i> View Cart
+                <span class="cart-badge" id="cart-count">2</span>
+            </a>
+            <a onclick="logout()" class="btn-logout">
+                <i class="fa-solid fa-right-from-bracket"></i> <span>Logout</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="welcome-section">
+        <h1  id="welcomeText"></h1>
+        <p >Discover our latest premium products and start shopping today. Find everything you need right here in our exclusive catalog.</p>
+		<div class="welcome-btn-container">
+		          <button class="btn-primary" style="padding: 1rem 2.5rem; font-size: 1.1rem;" onclick="startShopping()">
+		              <i class="fa-solid fa-compass"></i> Explore Products
+		          </button>
+		      </div>
+    </section>
+	
+	
+
+    <!-- Shopping List Section -->
+    <section id="shoppingSection" class="shopping-section" style="display: none;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <div class="section-header">
+                <h2><i class="fa-solid fa-list-ul" style="color: var(--primary-color);"></i> Shopping List</h2>
+                <div class="filter-sort">
+                    <!-- Placeholder for future sorting/filtering -->
+                    <span id="totalProduct" style="color: var(--text-muted); font-size: 0.9rem;"></span>
+                </div>
+            </div>
+            
+            <div class="shopping-list" id="productList">
+              <!--Product 1--->  
+               <!--- <div class="product-item">
+                    <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=200&q=80" alt="Premium Wireless Headphones" class="product-image">
+                    <div class="product-details">
+                        <div class="product-title">Premium Wireless Headphones</div>
+                        <div class="product-desc">Experience crystal clear audio with our noise-cancelling over-ear headphones. Features 30-hour battery life and plush ear cushions.</div>
+                        <div class="product-price">$299.99</div>
+                    </div>
+                    <div class="product-actions">
+                        <span class="stock-badge"><i class="fa-solid fa-check"></i> In Stock</span>
+                        <button class="btn-add-cart" onclick="alert('Added to cart!')">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                //Product 2
+                <div class="product-item">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=200&q=80" alt="Smart Fitness Watch" class="product-image">
+                    <div class="product-details">
+                        <div class="product-title">Smart Fitness Watch</div>
+                        <div class="product-desc">Track your daily activity, heart rate, and sleep patterns. Water-resistant design with a vibrant OLED display.</div>
+                        <div class="product-price">$199.50</div>
+                    </div>
+                    <div class="product-actions">
+                        <span class="stock-badge"><i class="fa-solid fa-check"></i> In Stock</span>
+                        <button class="btn-add-cart" onclick="alert('Added to cart!')">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div>
+
+                //Product 3 
+                <div class="product-item">
+                    <img src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=200&q=80" alt="Professional Laptop" class="product-image">
+                    <div class="product-details">
+                        <div class="product-title">Professional Laptop 15"</div>
+                        <div class="product-desc">Ultra-slim and powerful. Equipped with the latest processor, 16GB RAM, and 512GB SSD for all your multitasking needs.</div>
+                        <div class="product-price">$1,299.00</div>
+                    </div>
+                    <div class="product-actions">
+                        <span class="stock-badge"><i class="fa-solid fa-check"></i> In Stock</span>
+                        <button class="btn-add-cart" onclick="alert('Added to cart!')">
+                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
+                        </button>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Sales Savy. All rights reserved. Designed for excellence.</p>
+    </footer>
+	
+	
+	<script src="js/customer.js"></script>
+
+</body>
+</html>
